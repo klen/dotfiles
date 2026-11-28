@@ -35,7 +35,6 @@ source "$ZDOTDIR/functions"
 # Normal files to source
 zsh_add_file "exports"
 zsh_add_file "vim-mode"
-zsh_add_file "aliases"
 zsh_add_file "prompt"
 
 # Shared shell hooks (same files bash sources; keep them POSIX/both-shell safe)

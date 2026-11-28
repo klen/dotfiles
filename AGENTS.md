@@ -11,9 +11,9 @@ via `.stow-local-ignore`) and `node_modules/` (scratch): its tree mirrors `$HOME
 
 ```
 agents/   pi coding agent config (extensions in TS, skills, prompts, themes)
-bash/     .bashrc/.bash_profile, init.sh, aliases, completions, prompt
+bash/     .bashrc/.bash_profile, init.sh, completions, prompt
 common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd) + user/ hooks (shell
-          helpers, less, go, dotfiles) + bin/
+          helpers, aliases, less, go, dotfiles) + bin/
 docker/   docker shell helpers
 ghostty/  ghostty terminal config
 git/      git config, ignore, hooks (python multihooks), commit templates
@@ -25,7 +25,7 @@ python/   pip/poetry/uv/ruff configs
 tmux/     tmux.conf split into theme/keymap/menu, bin/ helper scripts, session layouts
 vim/      vim config; plugged/ is vendored and must not be edited
 workmux/  workmux config, plugins, menus
-zsh/      zshrc, functions, exports, aliases, prompt (ZDOTDIR=~/.config/zsh)
+zsh/      zshrc, functions, exports, prompt (ZDOTDIR=~/.config/zsh)
 install/  Ansible playbooks (not a Stow package); inventory is at repo root
 ```
 
