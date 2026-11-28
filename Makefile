@@ -40,43 +40,17 @@ epel:
 	wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-2.noarch.rpm
 	sudo rpm -Uvh epel-release-7*.rpm
 
+# Every top-level dir is a Stow package: setup/ is playbooks, node_modules/ is scratch.
+STOW_PKGS = $(filter-out setup node_modules,$(patsubst %/,%,$(wildcard */)))
 STOW_CMD = stow -v -t $(HOME)
 .PHONY: stow
 stow:
 	@for f in .bashrc .bash_profile; do if [ -e "$(HOME)/$$f" ] && [ ! -L "$(HOME)/$$f" ]; then mv -f "$(HOME)/$$f" "$(HOME)/$$f.bak"; fi; done
-	@$(STOW_CMD) agents
-	@$(STOW_CMD) bash
-	@$(STOW_CMD) common
-	@$(STOW_CMD) docker
-	@$(STOW_CMD) ghostty
-	@$(STOW_CMD) git
-	@$(STOW_CMD) homebrew
-	@$(STOW_CMD) js
-	@$(STOW_CMD) nvim
-	@$(STOW_CMD) pass
-	@$(STOW_CMD) python
-	@$(STOW_CMD) tmux
-	@$(STOW_CMD) vim
-	@$(STOW_CMD) workmux
-	@$(STOW_CMD) zsh
+	@$(STOW_CMD) $(STOW_PKGS)
 
 .PHONY: unstow
 unstow:
-	@$(STOW_CMD) -D agents
-	@$(STOW_CMD) -D bash
-	@$(STOW_CMD) -D common
-	@$(STOW_CMD) -D docker
-	@$(STOW_CMD) -D ghostty
-	@$(STOW_CMD) -D git
-	@$(STOW_CMD) -D homebrew
-	@$(STOW_CMD) -D js
-	@$(STOW_CMD) -D nvim
-	@$(STOW_CMD) -D pass
-	@$(STOW_CMD) -D python
-	@$(STOW_CMD) -D tmux
-	@$(STOW_CMD) -D vim
-	@$(STOW_CMD) -D workmux
-	@$(STOW_CMD) -D zsh
+	@$(STOW_CMD) -D $(STOW_PKGS)
 
 .PHONY: eslint
 eslint:

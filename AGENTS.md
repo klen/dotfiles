@@ -124,7 +124,7 @@ public key intentionally tracked.
    to the live `$HOME` (`make stow`).
 3. Change only the package the task names; do not restructure packages or rename
    directories.
-4. If a change needs a new stow package, add it to the `stow`/`unstow` targets in the
-   `Makefile` in the same commit.
+4. A new top-level dir is picked up by `make stow` automatically (`STOW_PKGS` in the
+   `Makefile`); only add non-package dirs to its `filter-out` list.
 5. Leave `.DS_Store`, lockfiles, and generated artifacts alone; report them instead of
    deleting.
