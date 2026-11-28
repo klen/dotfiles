@@ -24,7 +24,7 @@ tmux/     tmux.conf split into theme/keymap/menu, bin/ helper scripts, session l
 vim/      vim config; plugged/ is vendored and must not be edited
 workmux/  workmux config, plugins, menus
 zsh/      zshrc, functions, exports, aliases, prompt (ZDOTDIR=~/.config/zsh)
-setup/    Ansible playbooks (not a Stow package); inventory is at repo root
+install/  Ansible playbooks (not a Stow package); inventory is at repo root
 ```
 
 Common file types: bash/zsh (62), markdown (61), Lua (53), vimscript (24),
@@ -94,7 +94,7 @@ run and is slower than `luac -p`.
 |---|---|
 | `vim/.config/vim/plugged/` | Installed by vim-plug at runtime and gitignored; edit `vimrc`/`plugins/` instead. |
 | `common/.config/smartcd/source/` | Git submodule — update via `git submodule update --init`, don't edit in place. |
-| `setup/vars.yml` | Contains authorized SSH keys and fingerprints; review for secrets. |
+| `install/vars.yml` | Contains authorized SSH keys and fingerprints; review for secrets. |
 | `agents/.config/agents/sessions/`, `auth.json`, `archive/` | Agent history and credentials — gitignored, never commit or copy out. |
 | `agents/.config/agents/{settings,models,keybindings}.json` | Live runtime config of the running agent; editing mid-session can break the current process. |
 | `agents/.config/agents/AGENTS.md` | Global agent prompt stowed to `~/.config/agents/AGENTS.md`; affects every future session. |

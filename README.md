@@ -57,7 +57,7 @@ is the way back out.
 The interesting parts are the agent config in `agents/.config/agents` (pi
 extensions, skills, prompts), the Neovim setup in `nvim/.config/nvim` (it has its
 own README), and `common/bin` for the scripts on `$PATH`. Machine provisioning
-lives in `setup/`, which is playbooks rather than a Stow package.
+lives in `install/`, which is playbooks rather than a Stow package.
 
 Secrets are deliberately out of the repo: the password store lives in
 `~/.password-store`, and the agent's `auth.json` and session history are

@@ -17,17 +17,17 @@ update:
 # target: ansible - Setup the system with ansible
 ansible:
 	@command -v ansible-playbook || make ansible-install
-	@ansible-playbook -i inventory setup/playbook.yml -c local -k
+	@ansible-playbook -i inventory install/playbook.yml -c local -k
 
 .PHONY: server
 # target: server - Setup macOS server profile
 server:
 	@command -v ansible-playbook || make ansible-install
-	@ansible-playbook -i inventory setup/server.mac.yml -c local -K
+	@ansible-playbook -i inventory install/server.mac.yml -c local -K
 
 desktop:
 	@command -v ansible-playbook || make ansible-install
-	@ansible-playbook -i inventory setup/desktop.yml -c local
+	@ansible-playbook -i inventory install/desktop.yml -c local
 
 .PHONY: ansible-install
 ansible-install:
@@ -40,8 +40,8 @@ epel:
 	wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-2.noarch.rpm
 	sudo rpm -Uvh epel-release-7*.rpm
 
-# Every top-level dir is a Stow package: setup/ is playbooks, node_modules/ is scratch.
-STOW_PKGS = $(filter-out setup node_modules,$(patsubst %/,%,$(wildcard */)))
+# Every top-level dir is a Stow package: install/ is playbooks, node_modules/ is scratch.
+STOW_PKGS = $(filter-out install node_modules,$(patsubst %/,%,$(wildcard */)))
 STOW_CMD = stow -v -t $(HOME)
 .PHONY: stow
 stow:
