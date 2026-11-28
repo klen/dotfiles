@@ -29,7 +29,7 @@ source $XDG_CONFIG_HOME/bash/ps.sh
 source /etc/bash_completion 2>/dev/null || source $XDG_CONFIG_HOME/bash/include/bash-completion
 
 # Setup tools (automatically load all scripts in the include directory)
-for f in "$XDG_CONFIG_HOME"/user/[0-9][0-9]-*.sh; do
+for f in "$XDG_CONFIG_HOME"/shell/[0-9][0-9]-*.sh; do
   [ -r "$f" ] && . "$f"
 done
 

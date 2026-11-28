@@ -40,7 +40,7 @@ zsh_add_file "prompt"
 # Shared shell hooks (same files bash sources; keep them POSIX/both-shell safe)
 export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
 export XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
-for f in "$XDG_CONFIG_HOME"/user/[0-9][0-9]-*.sh; do
+for f in "$XDG_CONFIG_HOME"/shell/[0-9][0-9]-*.sh; do
   [ -r "$f" ] && source "$f"
 done
 

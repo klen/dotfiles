@@ -12,12 +12,12 @@ via `.stow-local-ignore`) and `node_modules/` (scratch): its tree mirrors `$HOME
 ```
 agents/   pi coding agent config (extensions in TS, skills, prompts, themes)
 bash/     .bashrc/.bash_profile, init.sh, completions, prompt
-common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd) + user/ hooks (shell
+common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd) + shell/ hooks (shell
           helpers, aliases, less, go, dotfiles) + bin/
 docker/   docker shell helpers
 ghostty/  ghostty terminal config
 git/      git config, ignore, hooks (python multihooks), commit templates
-homebrew/ Homebrew env/PATH + hooks in user/homebrew/ (brew-only)
+homebrew/ Homebrew env/PATH + hooks in shell/homebrew/ (brew-only)
 js/       node/bun/env shims + eslint/prettier config
 nvim/     Neovim 0.11 config (has its own AGENTS.md — read it before touching)
 pass/     pass extension (`otp.bash`) + its test
@@ -72,17 +72,17 @@ run and is slower than `luac -p`.
   new files in the same nested shape; never create `~`-relative paths at package top
   level unless they are dotfiles like `.bashrc`/`.zshrc`.
 - **Shell:** bash and zsh scripts use 2-space indent, `#!/usr/bin/env bash`, and are
-  sourced rather than executed in `user/`, `include/` and `aliases/` dirs — guard those
+  sourced rather than executed in `shell/`, `include/` and `aliases/` dirs — guard those
   with `command -v tool >/dev/null 2>&1 || return` style early exits (`type -P` is a
   bashism and returns "bad option" in zsh).
-- **Shell hooks live in `user/NN-name.sh`** of any package: both
+- **Shell hooks live in `.config/shell/NN-name.sh`** of any package: both
   `bash/.config/bash/init.sh` and `zsh/.config/zsh/zshrc` source
-  `~/.config/user/[0-9][0-9]-*.sh` in glob order, so adding a file needs no wiring —
+  `~/.config/shell/[0-9][0-9]-*.sh` in glob order, so adding a file needs no wiring —
   but it must work in *both* shells, branching on `$BASH_VERSION`/`$ZSH_VERSION` for
   anything shell-specific (completions, `eval "$(tool init shell)"`, prompts).
   `10-` runs before `50-`: env/PATH/integrations that other hooks need go early
   (`10-homebrew`), plain app hooks late. Tool-specific hooks that must not run without
-  the tool go in `user/homebrew/` — sourced by `10-homebrew.sh` only when `brew` exists.
+  the tool go in `shell/homebrew/` — sourced by `10-homebrew.sh` only when `brew` exists.
 - **Everything else gets wired in explicitly** (`zsh/.config/zsh/zshrc`
   `zsh_add_file`, `index.sh` in include dirs). Adding a file alone changes nothing.
 - **TypeScript in `agents/.config/agents/extensions/`:** double quotes, semicolons,
@@ -113,7 +113,7 @@ public key intentionally tracked.
 ## Repo-specific notes
 
 - `inventory` (repo root) contains a single host line used by the playbooks.
-- The `dotfiles` shell helper (`common/.config/user/50-dotfiles.sh`) hardcodes
+- The `dotfiles` shell helper (`common/.config/shell/50-dotfiles.sh`) hardcodes
   `DOTFILES_DIR="$HOME/dotfiles"` — the repo is expected there.
 - tmux config is split: `tmux.conf` sources `theme.conf`, `keymap.conf`, `menu.conf`;
   the menu/ dir drives `bin/apps-menu.sh`. Add a menu item by adding a `menu/*.sh` file.

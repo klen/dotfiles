@@ -26,8 +26,8 @@ then
     fi
   fi
 
-  # brew-only hooks from every package: user/homebrew/{js,python,...}.sh
-  for f in "$XDG_CONFIG_HOME"/user/homebrew/*.sh; do
+  # brew-only hooks from every package: shell/homebrew/{js,python,...}.sh
+  for f in "$XDG_CONFIG_HOME"/shell/homebrew/*.sh; do
     [ -r "$f" ] && . "$f"
   done
 fi
