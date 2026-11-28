@@ -41,6 +41,11 @@ bindkey -M viins '^[[A' up-line-or-beginning-search
 bindkey -M viins '^[[B' down-line-or-beginning-search
 bindkey -M vicmd '^[[A' up-line-or-beginning-search
 bindkey -M vicmd '^[[B' down-line-or-beginning-search
+# same keys in application-cursor mode (tmux, after vim)
+bindkey -M viins '^[[OA' up-line-or-beginning-search
+bindkey -M viins '^[[OB' down-line-or-beginning-search
+bindkey -M vicmd '^[[OA' up-line-or-beginning-search
+bindkey -M vicmd '^[[OB' down-line-or-beginning-search
 
 # Colors
 autoload -Uz colors && colors
