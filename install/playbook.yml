@@ -8,17 +8,17 @@
   tasks:
 
     - name: RedHat
-      ansible.builtin.import_tasks: install/RedHat.yml
+      ansible.builtin.import_tasks: os/RedHat.yml
       when: ansible_facts['os_family'] == "RedHat"
       become: true
 
     - name: Debian
-      ansible.builtin.import_tasks: install/Debian.yml
+      ansible.builtin.import_tasks: os/Debian.yml
       when: ansible_facts['os_family'] == "Debian"
       become: true
 
     - name: Darwin
-      ansible.builtin.import_tasks: install/Darwin.yml
+      ansible.builtin.import_tasks: os/Darwin.yml
       when: ansible_facts['os_family'] == "Darwin"
 
     - name: Setup ssh - pt. 1
