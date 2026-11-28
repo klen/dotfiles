@@ -12,16 +12,17 @@ via `.stow-local-ignore`) and `node_modules/` (scratch): its tree mirrors `$HOME
 ```
 agents/   pi coding agent config (extensions in TS, skills, prompts, themes)
 bash/     .bashrc/.bash_profile, init.sh, completions, prompt
-common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd) + shell/ hooks (shell
+common/   shared configs (bat, hunk, lazygit, rumdl, smartcd) + shell/ hooks (shell
           helpers, aliases, less, dotfiles) + bin/
 docker/   docker shell helpers
-ghostty/  ghostty terminal config
 git/      git config, ignore, hooks (python multihooks), commit templates
 homebrew/ Homebrew env/PATH + hooks in shell/homebrew/ (brew-only)
 langs/    one Stow package per language (go, js, lua, python, ruby, rust); a stow dir of
-          its own (`stow -d langs`), stowed separately by `make stow`
+          its own (`stow -d langs`), stowed by a separate `make stow` call
 nvim/     Neovim 0.11 config (has its own AGENTS.md — read it before touching)
 pass/     pass extension (`otp.bash`) + its test
+terminals/ one Stow package per terminal emulator (alacritty, ghostty, iterm2, kitty);
+          stow dir of its own (`stow -d terminals`)
 tmux/     tmux.conf split into theme/keymap/menu, bin/ helper scripts, session layouts
 vim/      vim config; plugged/ is vendored and must not be edited
 workmux/  workmux config, plugins, menus
@@ -130,7 +131,8 @@ public key intentionally tracked.
 3. Change only the package the task names; do not restructure packages or rename
    directories.
 4. A new top-level dir is picked up by `make stow` automatically (`STOW_PKGS` in the
-   `Makefile`); a new language is a package under `langs/` (`LANG_PKGS` globs `langs/*/`).
+   `Makefile`); a new language goes under `langs/`, a new terminal under `terminals/`
+   (`LANG_PKGS`/`TERM_PKGS` glob those dirs).
    Anything that is not a package opts out with `.stow-local-ignore` (see `install/`),
    only `node_modules/` needs the `filter-out` list.
 5. Leave `.DS_Store`, lockfiles, and generated artifacts alone; report them instead of
