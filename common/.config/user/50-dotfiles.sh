@@ -73,4 +73,6 @@ _dotfiles_completion() {
   COMPREPLY=($(compgen -W "${opts}" -- "${cur}"))
   return 0
 }
-complete -F _dotfiles_completion dotfiles
+
+# bash-only: `complete` does not exist in zsh
+[ -n "$BASH_VERSION" ] && complete -F _dotfiles_completion dotfiles

@@ -72,10 +72,14 @@ run and is slower than `luac -p`.
   level unless they are dotfiles like `.bashrc`/`.zshrc`.
 - **Shell:** bash and zsh scripts use 2-space indent, `#!/usr/bin/env bash`, and are
   sourced rather than executed in `user/`, `include/` and `aliases/` dirs — guard those
-  with `type -P tool >/dev/null || return` style early exits.
-- **Shell hooks live in `user/NN-name.sh`** of any package (bash `init.sh` sources
-  `~/.config/user/[0-9][0-9]-*.sh` in glob order, no wiring needed; zsh does *not* load
-  them). `10-` runs before `50-`: env/PATH/integrations that other hooks need go early
+  with `command -v tool >/dev/null 2>&1 || return` style early exits (`type -P` is a
+  bashism and returns "bad option" in zsh).
+- **Shell hooks live in `user/NN-name.sh`** of any package: both
+  `bash/.config/bash/init.sh` and `zsh/.config/zsh/zshrc` source
+  `~/.config/user/[0-9][0-9]-*.sh` in glob order, so adding a file needs no wiring —
+  but it must work in *both* shells, branching on `$BASH_VERSION`/`$ZSH_VERSION` for
+  anything shell-specific (completions, `eval "$(tool init shell)"`, prompts).
+  `10-` runs before `50-`: env/PATH/integrations that other hooks need go early
   (`10-homebrew`), plain app hooks late. Tool-specific hooks that must not run without
   the tool go in `user/homebrew/` — sourced by `10-homebrew.sh` only when `brew` exists.
 - **Everything else gets wired in explicitly** (`zsh/.config/zsh/zshrc`

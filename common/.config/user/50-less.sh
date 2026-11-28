@@ -1,4 +1,4 @@
-type -P less >/dev/null 2>&1 || return
+command -v less >/dev/null 2>&1 || return
 
 export PAGER=less
 

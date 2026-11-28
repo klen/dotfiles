@@ -1,6 +1,10 @@
 # Support for OrbStack
 if [[ -d "$HOME/.orbstack" ]]; then
-  source ~/.orbstack/shell/init.bash 2>/dev/null || :
+  if [ -n "$ZSH_VERSION" ]; then
+    source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+  else
+    source ~/.orbstack/shell/init.bash 2>/dev/null || :
+  fi
 
   if [[ -S "$HOME/.orbstack/run/docker.sock" ]]; then
     export DOCKER_HOST="unix://$HOME/.orbstack/run/docker.sock"
@@ -12,7 +16,7 @@ if [[ -d "$HOME/.orbstack" ]]; then
 
 fi
 
-type -P docker > /dev/null || return
+command -v docker >/dev/null 2>&1 || return
 
 # List all Docker containers
 dps() {

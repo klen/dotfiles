@@ -9,18 +9,21 @@ case ":${PATH}:" in
 esac
 
 # Setup Homebrew bash completion if available.
-if type -P brew >/dev/null 2>&1
+if command -v brew >/dev/null 2>&1
 then
   eval "$(brew shellenv)"
 
-  if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]
-  then
-    source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
-  else
-    for COMPLETION in "${HOMEBREW_PREFIX}/etc/bash_completion.d/"*
-    do
-      [[ -r "${COMPLETION}" ]] && source "${COMPLETION}"
-    done
+  # bash-completion is bash-only; zsh has its own completion system
+  if [ -n "$BASH_VERSION" ]; then
+    if [[ -r "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh" ]]
+    then
+      source "${HOMEBREW_PREFIX}/etc/profile.d/bash_completion.sh"
+    else
+      for COMPLETION in "${HOMEBREW_PREFIX}/etc/bash_completion.d/"*
+      do
+        [[ -r "${COMPLETION}" ]] && source "${COMPLETION}"
+      done
+    fi
   fi
 
   # brew-only hooks from every package: user/homebrew/{js,python,...}.sh

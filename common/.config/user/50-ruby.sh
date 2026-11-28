@@ -12,7 +12,9 @@
 }
 
 # RBEnv support
-type -P rbenv >/dev/null 2>&1 && eval "$(rbenv init - bash)"
+command -v rbenv >/dev/null 2>&1 && {
+  if [ -n "$ZSH_VERSION" ]; then eval "$(rbenv init - zsh)"; else eval "$(rbenv init - bash)"; fi
+}
 
 if [ -d "$HOMEBREW_PREFIX/opt/ruby/bin" ]; then
   case ":${PATH}:" in

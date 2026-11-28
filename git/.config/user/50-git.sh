@@ -1,4 +1,6 @@
-type -P git > /dev/null || return
+# Appendix to PS1 is bash-only (__git_ps1 comes from bash-completion)
+[ -n "$BASH_VERSION" ] || return
+command -v git >/dev/null 2>&1 || return
 
 source $XDG_CONFIG_HOME/git/promt.sh
 

@@ -1,4 +1,4 @@
-type -P fzf > /dev/null || return
+command -v fzf >/dev/null 2>&1 || return
 
 export FZF_DEFAULT_OPTS='
   --height=50%

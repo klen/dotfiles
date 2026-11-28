@@ -1,4 +1,4 @@
-type -P go >/dev/null 2>&1 && {
+command -v go >/dev/null 2>&1 && {
 
     mkdir -p $HOME/go
     export GOPATH=$HOME/go
