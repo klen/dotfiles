@@ -11,12 +11,14 @@ export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 export OS=$(uname -s)
 
-# Bash history
+# Bash history — the file is shared with zsh (see zsh/.config/zsh/zshrc).
+# No HISTTIMEFORMAT: bash would write '#<epoch>' lines zsh cannot read.
+export HISTFILE="${XDG_DATA_HOME:-$HOME/.local/share}/shell/history"
+mkdir -p "${HISTFILE%/*}" 2>/dev/null
 export HISTSIZE=100000
 export HISTFILESIZE=100000
 export HISTIGNORE="&:cd:ls:[bf]g:exit:bash:la:deactivate:tox:detox:history"
 export HISTCONTROL=ignoreboth:erasedups
-export HISTTIMEFORMAT='%F %T '
 
 # Debian package settings
 export DEBFULLNAME="Kirill Klenov"

@@ -1,11 +1,20 @@
 #!/bin/sh
 export ZDOTDIR=$HOME/.config/zsh
-HISTFILE=~/.zsh_history
-setopt appendhistory
+
+# History is shared with bash (see bash/.config/bash/env.sh): same file, same size,
+# so switching shells keeps the list.
+HISTFILE=${XDG_DATA_HOME:-$HOME/.local/share}/shell/history
+[[ -d ${HISTFILE:h} ]] || mkdir -p ${HISTFILE:h}
+HISTSIZE=100000
+SAVEHIST=100000
+setopt appendhistory inc_append_history share_history
+setopt hist_ignore_dups hist_ignore_space   # bash: HISTCONTROL=ignoreboth
 
 # some useful options (man zshoptions)
 setopt autocd extendedglob nomatch menucomplete
 setopt interactive_comments
+setopt noclobber ignore_eof notify glob_dots # parity with bash/.config/bash/options.sh
+ulimit -S -c 0                               # no core dumps, as in bash
 stty stop undef		# Disable ctrl-s to freeze terminal.
 zle_highlight=('paste:none')
 
@@ -25,6 +34,13 @@ autoload -U up-line-or-beginning-search
 autoload -U down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
+
+# Arrow keys search history by the text before the cursor, like bash's
+# bind '\e[A': history-search-backward (kept in both vi keymaps)
+bindkey -M viins '^[[A' up-line-or-beginning-search
+bindkey -M viins '^[[B' down-line-or-beginning-search
+bindkey -M vicmd '^[[A' up-line-or-beginning-search
+bindkey -M vicmd '^[[B' down-line-or-beginning-search
 
 # Colors
 autoload -Uz colors && colors
