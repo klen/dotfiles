@@ -10,11 +10,12 @@ Each top-level directory is a **Stow package**: its tree mirrors `$HOME`.
 
 ```
 agents/   pi coding agent config (extensions in TS, skills, prompts, themes)
-bash/     bashrc/profile, aliases, functions, completions
+bash/     .bashrc/.bash_profile, init.sh, aliases, functions, completions
 common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd submodule) + bin/ scripts
 docker/   docker shell helpers
 ghostty/  ghostty terminal config
 git/      git config, ignore, hooks (python multihooks), commit templates
+homebrew/ Homebrew env/PATH + hooks in user/homebrew/ (brew-only)
 js/       node/bun/env shims + eslint/prettier config
 nvim/     Neovim 0.11 config (has its own AGENTS.md — read it before touching)
 pass/     pass extension (`otp.bash`) + its test
@@ -70,11 +71,15 @@ run and is slower than `luac -p`.
   new files in the same nested shape; never create `~`-relative paths at package top
   level unless they are dotfiles like `.bashrc`/`.zshrc`.
 - **Shell:** bash and zsh scripts use 2-space indent, `#!/usr/bin/env bash`, and are
-  sourced rather than executed in `include/` and `aliases/` dirs — guard those with
-  `type -P tool >/dev/null || return` style early exits.
-- **New shell config gets wired in explicitly** (`bash/.config/bash/bashrc`,
-  `zsh/.config/zsh/zshrc` `zsh_add_file`, `index.sh` in include dirs). Adding a file
-  alone changes nothing.
+  sourced rather than executed in `user/`, `include/` and `aliases/` dirs — guard those
+  with `type -P tool >/dev/null || return` style early exits.
+- **Shell hooks live in `user/NN-name.sh`** of any package (bash `init.sh` sources
+  `~/.config/user/[0-9][0-9]-*.sh` in glob order, no wiring needed; zsh does *not* load
+  them). `10-` runs before `50-`: env/PATH/integrations that other hooks need go early
+  (`10-homebrew`), plain app hooks late. Tool-specific hooks that must not run without
+  the tool go in `user/homebrew/` — sourced by `10-homebrew.sh` only when `brew` exists.
+- **Everything else gets wired in explicitly** (`zsh/.config/zsh/zshrc`
+  `zsh_add_file`, `index.sh` in include dirs). Adding a file alone changes nothing.
 - **TypeScript in `agents/.config/agents/extensions/`:** double quotes, semicolons,
   2 spaces, ESM. `js/.prettierrc.json` (no semicolons, single quotes) applies only to
   the `js/` package, not to these extensions.
@@ -103,7 +108,7 @@ public key intentionally tracked.
 ## Repo-specific notes
 
 - `inventory` (repo root) contains a single host line used by the playbooks.
-- The `dotfiles` shell helper (`bash/.config/bash/include/dotfiles.sh`) hardcodes
+- The `dotfiles` shell helper (`common/.config/user/50-dotfiles.sh`) hardcodes
   `DOTFILES_DIR="$HOME/dotfiles"` — the repo is expected there.
 - tmux config is split: `tmux.conf` sources `theme.conf`, `keymap.conf`, `menu.conf`;
   the menu/ dir drives `bin/apps-menu.sh`. Add a menu item by adding a `menu/*.sh` file.
