@@ -11,8 +11,9 @@ via `.stow-local-ignore`) and `node_modules/` (scratch): its tree mirrors `$HOME
 
 ```
 agents/   pi coding agent config (extensions in TS, skills, prompts, themes)
-bash/     .bashrc/.bash_profile, init.sh, aliases, functions, completions
-common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd) + user/ hooks + bin/
+bash/     .bashrc/.bash_profile, init.sh, aliases, completions, prompt
+common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd) + user/ hooks (shell
+          helpers, less, go, dotfiles) + bin/
 docker/   docker shell helpers
 ghostty/  ghostty terminal config
 git/      git config, ignore, hooks (python multihooks), commit templates

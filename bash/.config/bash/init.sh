@@ -19,9 +19,6 @@ source $XDG_CONFIG_HOME/bash/options.sh
 # Load colors
 source $XDG_CONFIG_HOME/bash/include/colors.sh
 
-# Load functions
-source $XDG_CONFIG_HOME/bash/functions.sh
-
 # Setup gpg (disabled now)
 # source $XDG_CONFIG_HOME/bash/include/gpg.sh
 

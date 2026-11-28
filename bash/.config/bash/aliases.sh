@@ -11,7 +11,7 @@ alias myip='dig +short txt ch whoami.cloudflare @1.0.0.1'
 alias grepc='grep --color=auto -C 3' # always forget how to use context with grep, so this is a reminder
 
 # ls aliases
-if type -P gls >/dev/null 2>&1; then
+if command -v gls >/dev/null 2>&1; then
     alias ls='gls --color=auto -Fh'
     alias ll='gls --color=auto -Fhl'
     alias la='gls --color=auto -FhlA'

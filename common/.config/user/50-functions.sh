@@ -49,8 +49,8 @@ ffs() {
     echo "$usage"
     return
   fi
-  local SMSO=$(tput smso)
-  local RMSO=$(tput rmso)
+  local SMSO="" RMSO=""
+  [ -n "$(tput colors 2>/dev/null)" ] && SMSO=$(tput smso) && RMSO=$(tput rmso)
   find . -type f -name "${2:-*}" -print0 | xargs -0 grep -sn ${case} "$1" 2>&- | sed "s/$1/${SMSO}\0${RMSO}/gI" | ${PAGER:-more}
 }
 
