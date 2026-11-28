@@ -19,8 +19,8 @@ package-lock.json
 /common/.config/pyradio/*.date
 /common/.config/pyradio/*.ver
 /common/.config/pyradio/data/*
-/python/.config/pypoetry/poetry.lock
-/python/.config/pypoetry/pyproject.toml
+/langs/python/.config/pypoetry/poetry.lock
+/langs/python/.config/pypoetry/pyproject.toml
 /zsh/.config/zsh/.zcompdump
 /zsh/.config/zsh/.zsh_history
 /zsh/.config/zsh/plugins

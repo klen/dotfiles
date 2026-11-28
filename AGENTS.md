@@ -13,15 +13,15 @@ via `.stow-local-ignore`) and `node_modules/` (scratch): its tree mirrors `$HOME
 agents/   pi coding agent config (extensions in TS, skills, prompts, themes)
 bash/     .bashrc/.bash_profile, init.sh, completions, prompt
 common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd) + shell/ hooks (shell
-          helpers, aliases, less, go, dotfiles) + bin/
+          helpers, aliases, less, dotfiles) + bin/
 docker/   docker shell helpers
 ghostty/  ghostty terminal config
 git/      git config, ignore, hooks (python multihooks), commit templates
 homebrew/ Homebrew env/PATH + hooks in shell/homebrew/ (brew-only)
-js/       node/bun/env shims + eslint/prettier config
+langs/    one Stow package per language (go, js, lua, python, ruby, rust); a stow dir of
+          its own (`stow -d langs`), stowed separately by `make stow`
 nvim/     Neovim 0.11 config (has its own AGENTS.md — read it before touching)
 pass/     pass extension (`otp.bash`) + its test
-python/   pip/poetry/uv/ruff configs
 tmux/     tmux.conf split into theme/keymap/menu, bin/ helper scripts, session layouts
 vim/      vim config; plugged/ is vendored and must not be edited
 workmux/  workmux config, plugins, menus
@@ -86,7 +86,7 @@ run and is slower than `luac -p`.
 - **Everything else gets wired in explicitly** (`zsh/.config/zsh/zshrc`
   `zsh_add_file`, `index.sh` in include dirs). Adding a file alone changes nothing.
 - **TypeScript in `agents/.config/agents/extensions/`:** double quotes, semicolons,
-  2 spaces, ESM. `js/.prettierrc.json` (no semicolons, single quotes) applies only to
+  2 spaces, ESM. `langs/js/.prettierrc.json` (no semicolons, single quotes) applies only to
   the `js/` package, not to these extensions.
 - **Commit messages:** conventional commits with the Stow package as scope —
   `fix(pass):`, `feat(tmux):`, `perf(nvim):`, `chore:`. Keep one logical change per
@@ -130,6 +130,8 @@ public key intentionally tracked.
 3. Change only the package the task names; do not restructure packages or rename
    directories.
 4. A new top-level dir is picked up by `make stow` automatically (`STOW_PKGS` in the
-   `Makefile`); only add non-package dirs to its `filter-out` list.
+   `Makefile`); a new language is a package under `langs/` (`LANG_PKGS` globs `langs/*/`).
+   Anything that is not a package opts out with `.stow-local-ignore` (see `install/`),
+   only `node_modules/` needs the `filter-out` list.
 5. Leave `.DS_Store`, lockfiles, and generated artifacts alone; report them instead of
    deleting.

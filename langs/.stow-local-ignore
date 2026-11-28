@@ -1,0 +1,3 @@
+# langs/ is a stow dir of its own (`stow -d langs <lang>`), not a package:
+# `make stow` must link nothing from here.
+.*

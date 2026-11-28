@@ -40,18 +40,21 @@ epel:
 	wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-2.noarch.rpm
 	sudo rpm -Uvh epel-release-7*.rpm
 
-# Every top-level dir is a Stow package (install/ opts out via .stow-local-ignore),
-# except node_modules/ which is scratch.
+# Every top-level dir is a Stow package: install/ and langs/ opt out via
+# .stow-local-ignore, node_modules/ is scratch. langs/ is a stow dir of its own.
 STOW_PKGS = $(filter-out node_modules,$(patsubst %/,%,$(wildcard */)))
+LANG_PKGS = $(patsubst langs/%/,%,$(wildcard langs/*/))
 STOW_CMD = stow -v -t $(HOME)
 .PHONY: stow
 stow:
 	@for f in .bashrc .bash_profile; do if [ -e "$(HOME)/$$f" ] && [ ! -L "$(HOME)/$$f" ]; then mv -f "$(HOME)/$$f" "$(HOME)/$$f.bak"; fi; done
 	@$(STOW_CMD) $(STOW_PKGS)
+	@$(STOW_CMD) -d langs $(LANG_PKGS)
 
 .PHONY: unstow
 unstow:
 	@$(STOW_CMD) -D $(STOW_PKGS)
+	@$(STOW_CMD) -D -d langs $(LANG_PKGS)
 
 .PHONY: eslint
 eslint:
