@@ -20,3 +20,4 @@ if [ -d "$HOMEBREW_PREFIX/opt/ruby/bin" ]; then
     *) PATH="$HOMEBREW_PREFIX/opt/ruby/bin:$PATH" ;;
   esac
 fi
+

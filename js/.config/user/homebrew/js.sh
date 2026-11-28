@@ -5,4 +5,3 @@
   unalias manpath
   # [ -s "/usr/local/opt/nvm/etc/bash_completion.d/nvm" ] && source "/usr/local/opt/nvm/etc/bash_completion.d/nvm"
 }
-

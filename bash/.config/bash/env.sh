@@ -11,10 +11,6 @@ export LANG="en_US.UTF-8"
 export LC_ALL="en_US.UTF-8"
 export OS=$(uname -s)
 
-export EDITOR=nvim
-# export VISUAL=nvim
-export PAGER=less
-
 # Bash history
 export HISTSIZE=100000
 export HISTFILESIZE=100000
@@ -26,8 +22,6 @@ export HISTTIMEFORMAT='%F %T '
 export DEBFULLNAME="Kirill Klenov"
 export DEBEMAIL="horneds@gmail.com"
 
-export GPGKEY=7000E266
-
 # Mac OS (silence zsh warning message)
 export BASH_SILENCE_DEPRECATION_WARNING=1
 
@@ -37,11 +31,17 @@ export CLICOLOR=1
 # for the love of god don't offer to autocomplete this shit
 export FIGNORE="#:~:DS_Store:.pyc:.swp:.swo"
 
-# Ansible
-export ANSIBLE_NOCOWS=1
+export GPGKEY=7000E266
 
 # Load user-specific environment variables
 [ -f "$XDG_CONFIG_HOME/env.local" ] && source "$XDG_CONFIG_HOME/env.local"
 
+# User bins first, then system ones; skip missing dirs and existing entries.
+prefix=
+for d in "$HOME/bin" "$HOME/.local/bin" /usr/local/bin /usr/local/sbin; do
+  [ -d "$d" ] || continue
+  case ":$PATH:$prefix:" in *":$d:"*) ;; *) prefix="$prefix:$d" ;; esac
+done
+[ -z "$prefix" ] || PATH="${prefix#:}${PATH:+:$PATH}"
+
 alias env='env | sort'
-alias envs='env | sort | grep -v -E "^(BASH|PWD|SHLVL|XDG_|_)"'

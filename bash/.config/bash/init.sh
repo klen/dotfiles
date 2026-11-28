@@ -8,18 +8,16 @@
 # Skip remaining setup if not an interactive shell
 [[ $- != *i* ]] && return
 
-# Load env
+# Setup XDG Base Directory specification
 export XDG_CONFIG_HOME=${XDG_CONFIG_HOME:-$HOME/.config}
-source $XDG_CONFIG_HOME/bash/env.sh
 
-# Setup path
-source $XDG_CONFIG_HOME/bash/path.sh
+source $XDG_CONFIG_HOME/bash/env.sh
 
 # Load options
 source $XDG_CONFIG_HOME/bash/options.sh
 
 # Load colors
-source $XDG_CONFIG_HOME/bash/colors.sh
+source $XDG_CONFIG_HOME/bash/include/colors.sh
 
 # Load functions
 source $XDG_CONFIG_HOME/bash/functions.sh
@@ -33,11 +31,13 @@ source $XDG_CONFIG_HOME/bash/ps.sh
 # Setup completions
 source /etc/bash_completion 2>/dev/null || source $XDG_CONFIG_HOME/bash/include/bash-completion
 
-# Setup tools and apps
-source $XDG_CONFIG_HOME/bash/include/index.sh
-
 # Aliases
 source $XDG_CONFIG_HOME/bash/aliases.sh
+
+# Setup tools (automatically load all scripts in the include directory)
+for f in "$XDG_CONFIG_HOME"/user/[0-9][0-9]-*.sh; do
+  [ -r "$f" ] && . "$f"
+done
 
 # Show login screen
 source $XDG_CONFIG_HOME/bash/login.sh
@@ -47,9 +47,6 @@ PS1="${PS1}\n$ "
 
 # Smartcd
 source $XDG_CONFIG_HOME/bash/smartcd.sh
-
-# Changing the terminal title to the last shell command
-# trap 'echo -e "\e]0;$BASH_COMMAND\007"' DEBUG
 
 # Load local settings
 source $HOME/.bash_local 2>/dev/null

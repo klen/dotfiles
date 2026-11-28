@@ -9,14 +9,11 @@ hh() {
   echo "ex filename                         unpack archive"
 
   echo "ff FILENAME                         find file by FILENAME"
-  echo "ffe FILENAME COMMAND                find file by FILENAME and execute COMMAND"
   echo "ffs [-i] STRING [FILENAME]          find STRING in file"
-  echo "ffr [-i] STRING1 STRING2 [FILENAME] replace STRING in file"
 
   echo "killps [-SIGNAL] PROCNAME           kill process by PROCNAME"
-  echo "psm                                 show my processes"
   echo "psa                                 show all processes"
-  echo "psmt                                show my tree process"
+  echo "psu                                 show user processes"
 
   echo "log                                 tailf wrapper"
 
@@ -30,11 +27,8 @@ hh() {
 # Find file by template
 ff() {
   local pat="$*"
-  find . -type f -iname "*${pat}*" -ls
+  find . -type f -iname "*${pat}*"
 }
-
-# find file by template and execute command
-ffe() { find . -type f -iname '*'$1'*' -exec "${2:-file}" {} \;; }
 
 # find string in files
 ffs() {
@@ -57,25 +51,13 @@ ffs() {
   fi
   local SMSO=$(tput smso)
   local RMSO=$(tput rmso)
-  find . -type f -name "${2:-*}" -print0 | xargs -0 grep -sn ${case} "$1" 2>&- | sed "s/$1/${SMSO}\0${RMSO}/gI" | more
+  find . -type f -name "${2:-*}" -print0 | xargs -0 grep -sn ${case} "$1" 2>&- | sed "s/$1/${SMSO}\0${RMSO}/gI" | ${PAGER:-more}
 }
 
-# find and replace string in files
-ffr() {
-  if [ "$#" -lt 2 ]; then
-    echo "Usage: ffr STRING1 STRING2 [FILE_PATTERN]"
-    return 1
-  fi
-  grep -rl "$1" --include="${3:-*}" . | xargs sed -i '' "s/$1/$2/g"
-}
+# Show current user processes (no bsdtime: Linux-only keyword)
+psu() { ps "$@" -U "$USER" -o pid,ppid,user,%cpu,%mem,time,command; }
 
-# Show current user processes
-psm() { ps $@ -u $USER -o pid,user,%cpu,%mem,bsdtime,command; }
-
-psa() { ps fax -o pid,ppid,user,%cpu,%mem,bsdtime,command; }
-
-# Show tree of current user processes
-psmt() { psm f | awk '!/awk/ && $0~var' var=${1:-".*"}; }
+psa() { ps -A -o pid,ppid,user,%cpu,%mem,time,command; }
 
 # Kill process by template
 killps() {
@@ -85,8 +67,8 @@ killps() {
     return
   fi
   if [ $# = 2 ]; then sig=$1; fi
-  for pid in $(psm | awk '!/awk/ && $0~pat { print $1 }' pat=${!#}); do
-    pname=$(psm | awk '$1~var { print $5 }' var=$pid)
+  for pid in $(psu | awk '!/awk/ && $0~pat { print $1 }' pat=${!#}); do
+    pname=$(psu | awk '$1~var { print $7 }' var=$pid)
     if _ask "Send signal $sig to process $pid <$pname>?"; then
       kill $sig $pid
     fi
@@ -197,14 +179,8 @@ pk() {
   esac
 }
 
-# Set terminal title
-title() {
-  echo -en "\033]2;$1\007"
-}
-
 # tailf wrapper
 log() {
-  title $1
   local CMD="tail -f -n ${2:-200} $1"
   test -r $1 && $CMD || sudo $CMD
 }

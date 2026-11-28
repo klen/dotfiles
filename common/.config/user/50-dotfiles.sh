@@ -4,7 +4,7 @@
 #   vim   - Open Vim config directory and init.vim in vim
 #   bin   - Open user's bin directory in nvim
 #   env   - Open env.local in config home with nvim
-#   bash  - Open bashrc in bash config directory with nvim
+#   bash  - Open init.sh in bash config directory with nvim
 #   update - Pull the latest dotfiles, then reload bash and tmux configs
 #   <other> - Navigate to the specified directory under config home
 #   (no argument) - Go to ~/dotfiles directory
@@ -33,7 +33,7 @@ dotfiles() {
       ;;
     bash)
       cd $DOTFILES_DIR/bash/.config/bash
-      nvim $DOTFILES_DIR/bash/.config/bash/bashrc
+      nvim $DOTFILES_DIR/bash/.config/bash/init.sh
       ;;
     tmux)
       cd $DOTFILES_DIR/tmux/.config/tmux

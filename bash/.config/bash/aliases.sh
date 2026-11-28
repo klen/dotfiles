@@ -7,7 +7,6 @@ alias rm='rm -i'                # interactive remove
 alias grep='grep --color=auto'  # colorize grep output
 
 # Helpers
-alias vi='vim'
 alias myip='dig +short txt ch whoami.cloudflare @1.0.0.1'
 alias grepc='grep --color=auto -C 3' # always forget how to use context with grep, so this is a reminder
 

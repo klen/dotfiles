@@ -50,6 +50,7 @@ stow:
 	@$(STOW_CMD) docker
 	@$(STOW_CMD) ghostty
 	@$(STOW_CMD) git
+	@$(STOW_CMD) homebrew
 	@$(STOW_CMD) js
 	@$(STOW_CMD) nvim
 	@$(STOW_CMD) pass
@@ -67,6 +68,7 @@ unstow:
 	@$(STOW_CMD) -D docker
 	@$(STOW_CMD) -D ghostty
 	@$(STOW_CMD) -D git
+	@$(STOW_CMD) -D homebrew
 	@$(STOW_CMD) -D js
 	@$(STOW_CMD) -D nvim
 	@$(STOW_CMD) -D pass
