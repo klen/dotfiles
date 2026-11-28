@@ -1,17 +1,18 @@
 # AGENTS.md — klen/dotfiles
 
-Personal macOS/Linux dotfiles (376 tracked files). Symlinked into `$HOME` with GNU Stow,
+Personal macOS/Linux dotfiles. Symlinked into `$HOME` with GNU Stow,
 machine setup with Ansible. There is no build step, no CI, and no test suite for the
 dotfiles themselves — only the two sub-projects below have real tests.
 
 ## Repository overview
 
-Each top-level directory is a **Stow package**: its tree mirrors `$HOME`.
+Every top-level directory is a **Stow package** except `install/` (playbooks, opted out
+via `.stow-local-ignore`) and `node_modules/` (scratch): its tree mirrors `$HOME`.
 
 ```
 agents/   pi coding agent config (extensions in TS, skills, prompts, themes)
 bash/     .bashrc/.bash_profile, init.sh, aliases, functions, completions
-common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd submodule) + bin/ scripts
+common/   shared configs (fzf, bat, kitty, iterm2, rumdl, smartcd) + user/ hooks + bin/
 docker/   docker shell helpers
 ghostty/  ghostty terminal config
 git/      git config, ignore, hooks (python multihooks), commit templates
@@ -27,8 +28,7 @@ zsh/      zshrc, functions, exports, aliases, prompt (ZDOTDIR=~/.config/zsh)
 install/  Ansible playbooks (not a Stow package); inventory is at repo root
 ```
 
-Common file types: bash/zsh (62), markdown (61), Lua (53), vimscript (24),
-TypeScript (18), JSON/YAML config.
+Mostly bash/zsh, Lua (nvim), vimscript, TypeScript (agent extensions), plus JSON/YAML.
 
 ## High-risk commands
 

@@ -3,9 +3,9 @@
 ![Screenshot of my shell prompt](https://raw.githubusercontent.com/klen/dotfiles/master/.github/screenshot.png)
 
 My personal configuration for macOS and Linux: shell, tmux, Neovim, git, the
-coding agent, and the small scripts I use every day. Each top-level directory is
-a [GNU Stow](https://www.gnu.org/software/stow/) package, so the repo mirrors
-`$HOME` and installing it means linking, not copying.
+coding agent, and the small scripts I use every day. Every top-level directory
+except `install/` (playbooks) is a [GNU Stow](https://www.gnu.org/software/stow/)
+package, so the repo mirrors `$HOME` and installing it means linking, not copying.
 
 ## Warning
 
