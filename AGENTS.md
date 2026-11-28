@@ -10,7 +10,8 @@ Every top-level directory is a **Stow package** except `install/` (playbooks, op
 via `.stow-local-ignore`) and `node_modules/` (scratch): its tree mirrors `$HOME`.
 
 ```
-agents/   pi coding agent config (extensions in TS, skills, prompts, themes)
+agents/   pi coding agent config (extensions in TS, skills, prompts, themes) and
+          opencode config (agents/, commands/, skills/, tools/)
 bash/     .bashrc/.bash_profile, init.sh, completions, prompt
 common/   shared configs (bat, hunk, lazygit, rumdl, smartcd) + shell/ hooks (shell
           helpers, aliases, less, dotfiles) + bin/
