@@ -40,8 +40,9 @@ epel:
 	wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-2.noarch.rpm
 	sudo rpm -Uvh epel-release-7*.rpm
 
-# Every top-level dir is a Stow package: install/ is playbooks, node_modules/ is scratch.
-STOW_PKGS = $(filter-out install node_modules,$(patsubst %/,%,$(wildcard */)))
+# Every top-level dir is a Stow package (install/ opts out via .stow-local-ignore),
+# except node_modules/ which is scratch.
+STOW_PKGS = $(filter-out node_modules,$(patsubst %/,%,$(wildcard */)))
 STOW_CMD = stow -v -t $(HOME)
 .PHONY: stow
 stow:

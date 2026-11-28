@@ -1,0 +1,2 @@
+# This dir is Ansible playbooks, not a Stow package: `make stow` must link nothing from it.
+.*
