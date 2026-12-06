@@ -9,39 +9,39 @@
 
     - name: RedHat
       ansible.builtin.import_tasks: os/RedHat.yml
-      when: ansible_facts['os_family'] == "RedHat"
+      when: ansible_facts.os_family == "RedHat"
       become: true
 
     - name: Debian
       ansible.builtin.import_tasks: os/Debian.yml
-      when: ansible_facts['os_family'] == "Debian"
+      when: ansible_facts.os_family == "Debian"
       become: true
 
     - name: Darwin
       ansible.builtin.import_tasks: os/Darwin.yml
-      when: ansible_facts['os_family'] == "Darwin"
+      when: ansible_facts.os_family == "Darwin"
 
     - name: Setup ssh - pt. 1
       ansible.builtin.file:
-        path: "{{ ansible_facts['env']['HOME'] }}/.ssh"
+        path: "{{ ansible_facts.env.HOME }}/.ssh"
         state: directory
-        owner: "{{ home_user }}"
+        owner: "{{ ansible_facts.user_id }}"
         mode: "0700"
 
     - name: Setup ssh - pt. 2
       ansible.builtin.lineinfile:
-        path: "{{ ansible_facts['env']['HOME'] }}/.ssh/authorized_keys"
+        path: "{{ ansible_facts.env.HOME }}/.ssh/authorized_keys"
         line: "{{ item }}"
         create: true
-        owner: "{{ home_user }}"
+        owner: "{{ ansible_facts.user_id }}"
         mode: "0600"
       loop: "{{ home_authorized_keys }}"
 
     - name: Setup ssh - pt. 3
       ansible.builtin.lineinfile:
-        path: "{{ ansible_facts['env']['HOME'] }}/.ssh/known_hosts"
+        path: "{{ ansible_facts.env.HOME }}/.ssh/known_hosts"
         line: "{{ item }}"
         create: true
-        owner: "{{ home_user }}"
+        owner: "{{ ansible_facts.user_id }}"
         mode: "0644"
       loop: "{{ home_fingerprints }}"
