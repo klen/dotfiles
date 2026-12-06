@@ -195,6 +195,14 @@ colors() {
 
 cdp() { cd $1; }
 
+reload() {
+  if [ -n "${BASH_VERSION:-}" ]; then
+      source ~/.bashrc
+  elif [ -n "${ZSH_VERSION:-}" ]; then
+      source "${ZDOTDIR:-$HOME}/.zshrc"
+  fi
+}
+
 # Utils
 # -----
 
