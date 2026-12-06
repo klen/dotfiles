@@ -1,5 +1,5 @@
 defaults:
-  theme: dark
+  theme: terminal-dark
 
 transition:
   # how long the transition should last.

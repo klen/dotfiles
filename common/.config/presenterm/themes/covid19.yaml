@@ -1,0 +1,114 @@
+palette:
+  colors:
+    background: "121212"
+    foreground: "c7c7c7"
+    sub_bg: "2a2a2a"
+    dim_gray: "606060"
+    jet: "3a3a3a"
+    red: "d75f5f"
+    green: "87af5f"
+    yellow: "d7d787"
+    blue: "87afd7"
+    mauve: "d7afff"
+    apricot: "ffb964"
+    cool_grey: "8787af"
+  classes:
+    muted:
+      foreground: "606060"
+      background: "121212"
+    error:
+      foreground: "d75f5f"
+      background: "121212"
+
+default:
+  margin:
+    percent: 10
+  colors:
+    background: "p:background"
+    foreground: "p:foreground"
+
+headings:
+  h1:
+    prefix: "#"
+    colors:
+      foreground: "p:blue"
+  h2:
+    prefix: "##"
+    colors:
+      foreground: "p:green"
+  h3:
+    prefix: "###"
+    colors:
+      foreground: "p:green"
+
+intro_slide:
+  title:
+    colors:
+      foreground: p:mauve
+    font_size: 2
+    bold: true
+  date:
+    colors:
+      foreground: "p:apricot"
+
+slide_title:
+  prefix: "#"
+  padding_bottom: 2
+  bold: true
+  colors:
+    foreground: "p:blue"
+
+block_quote:
+  italics: true
+  prefix: "> "
+  colors:
+    foreground: "p:cool_grey"
+    prefix: "p:cool_grey"
+
+alert:
+  # the base colors used in all text in an alert
+  base_colors:
+    foreground: "p:foreground"
+    background: "p:sub_bg"
+
+  # the prefix used in every line in the alert
+  prefix: "▍ "
+
+  # the style for each alert type
+  styles:
+    note:
+      color: "p:blue"
+      title: Note
+      icon: "[I]"
+
+    tip:
+      color: "p:green"
+      title: Tip
+      icon: "[T]"
+
+    # important:
+    #   color: cyan
+    #   title: Important
+    #   icon: I
+    # warning:
+    #   color: orange
+    #   title: Warning
+    #   icon: W
+    # caution:
+    #   color: red
+    #   title: Caution
+    #   icon: C
+
+code:
+  theme_name: base16-eighties.dark
+  minimum_size: 50
+  minimum_margin:
+    percent: 8
+  padding:
+    horizontal: 2
+    vertical: 1
+
+footer:
+  style: template
+  left: "{title}"
+  right: "{current_slide} / {total_slides}"
