@@ -24,7 +24,7 @@ ansible:
 # target: ansible-install - Install Ansible if not present
 ansible-install:
 	@if command -v apt-get >/dev/null 2>&1; then \
-		sudo apt-get update && sudo apt-get install -y ansible; \
+		sudo apt-get update && sudo apt-get install -y ansible-core; \
 	elif command -v dnf >/dev/null 2>&1; then \
 		sudo dnf install -y ansible; \
 	elif command -v yum >/dev/null 2>&1; then \
