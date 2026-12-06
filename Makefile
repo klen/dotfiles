@@ -7,38 +7,35 @@ help:
 	@egrep "^# target:" [Mm]akefile
 
 .PHONY: update
-# target: update - Setup the system with ansible
+# target: update - Update the repository and submodules
 update:
-	@git fetch origin
-	@git rebase origin/main
-	@git submodule update --init
+	@git pull --rebase origin main
+	@git submodule update --init --recursive
+
+PLAYBOOK = base.yml
 
 .PHONY: ansible
 # target: ansible - Setup the system with ansible
 ansible:
-	@command -v ansible-playbook || make ansible-install
-	@ansible-playbook -i inventory install/playbook.yml -c local -k
-
-.PHONY: server
-# target: server - Setup macOS server profile
-server:
-	@command -v ansible-playbook || make ansible-install
-	@ansible-playbook -i inventory install/server.mac.yml -c local -K
-
-desktop:
-	@command -v ansible-playbook || make ansible-install
-	@ansible-playbook -i inventory install/desktop.yml -c local
+	@command -v ansible-playbook >/dev/null 2>&1 || $(MAKE) ansible-install
+	@ansible-playbook -i inventory install/$(PLAYBOOK) -c local -K
 
 .PHONY: ansible-install
+# target: ansible-install - Install Ansible if not present
 ansible-install:
-	@command -v apt-get && sudo apt-get install ansible -y --force-yes || true
-	@command -v yum && sudo yum install ansible || true
-	@command -v brew && brew install ansible || true
-
-.PHONY: epel
-epel:
-	wget http://dl.fedoraproject.org/pub/epel/7/x86_64/e/epel-release-7-2.noarch.rpm
-	sudo rpm -Uvh epel-release-7*.rpm
+	@if command -v apt-get >/dev/null 2>&1; then \
+		sudo apt-get update && sudo apt-get install -y ansible; \
+	elif command -v dnf >/dev/null 2>&1; then \
+		sudo dnf install -y ansible; \
+	elif command -v yum >/dev/null 2>&1; then \
+		sudo yum install -y ansible; \
+	elif command -v brew >/dev/null 2>&1; then \
+		brew install ansible; \
+	else \
+		echo "Не найден поддерживаемый менеджер пакетов" >&2; \
+		echo "Установите Ansible вручную и повторите команду" >&2; \
+		exit 1; \
+	fi
 
 # Every top-level dir is a Stow package: install/, langs/ and terminals/ opt out via
 # .stow-local-ignore, node_modules/ is scratch. langs/ and terminals/ are stow dirs of
@@ -60,8 +57,12 @@ unstow:
 	@$(STOW_CMD) -D -d langs $(LANG_PKGS)
 	@$(STOW_CMD) -D -d terminals $(TERM_PKGS)
 
-.PHONY: eslint
-eslint:
-	cd $(HOME) && npm install \
-		eslint-plugin-prettier eslint-plugin-unicorn eslint-plugin-import \
-		eslint-config-airbnb-base eslint-config-prettier eslint-config-airbnb-typescript
+.PHONY: server
+# target: server - Setup macOS server profile
+mac-server:
+	$(MAKE) ansible PLAYBOOK=mac-server.yml
+
+.PHONY: desktop
+# target: desktop - Setup macOS desktop profile
+desktop:
+	$(MAKE) ansible PLAYBOOK=desktop.yml

@@ -6,51 +6,49 @@
 - name: Install setup utils
   homebrew:
     name:
-      - cowsay
-      - fortune
-      - stow
+      - stow # Symlinks the dotfiles packages into $HOME
+
+- name: Install shell utils
+  homebrew:
+    name:
+      - bash # Shell
+      - bash-completion # Programmable completion for bash
+      - coreutils # GNU ls, sed, etc. for scripts that assume GNU flags
+      - fzf # Fuzzy finder for files, history, branches
+      - tmux # Terminal multiplexer
 
 - name: Install terminal utils
   homebrew:
     name:
-      - bash # shell
-      - bash-completion # shell-completion
-      - tmux
-      - workmux
-      - coreutils
-      - pass
-      - ripgrep # Search tool like grep and The Silver Searcher
+      - cowsay # ASCII cow says things
       - fd # Simple, fast and user-friendly alternative to find
-      - television # General purpose fuzzy finder TUI
-      - terminal-notifier
+      - fortune # Random quotes for the shell
+      - git-flow # Vincent Driessen branching model helpers
+      - htop # Interactive process viewer
+      - httpie # Human-friendly HTTP client (http/https commands)
+      - mplayer # Media player, fallback for odd codecs
+      - mpv # Main video player
+      - pass # Password store
+      - ripgrep # Search tool like grep and The Silver Searcher
+      - rsc_2fa # TOTP two-factor codes in the terminal
+      - terminal-notifier # Sends macOS notifications from scripts
+      - unzip # Extracts .zip archives
+      - wget # Non-interactive HTTP downloader
+      - workmux # Orchestrates git worktrees and tmux
 
 - name: Install editors
   homebrew:
     name:
-      - vim
-      - neovim
+      - vim # Fallback editor, used when starting vi
+      - neovim # Main editor
 
 - name: Install languages / packages
   homebrew:
     name:
-      - golang
-      - tcl-tk # Required by pyenv
-      - pyenv # Python versions manager
-      - nodenv # Node versions manager
+      - golang # Go toolchain
       - luarocks # Lua package/versions manager
-      - uv
-      - rust
-
-- name: Install other tools
-  homebrew:
-    name:
-      - fzf
-      - git-flow
-      - htop
-      - httpie
-      - mplayer
-      - mpv
-      - rsc_2fa
-      - unzip
-      - wget
-      - copyparty
+      - nodenv # Node versions manager
+      - pyenv # Python versions manager
+      - rust # Rust toolchain
+      - tcl-tk # Required by pyenv
+      - uv # Python package/version manager, replaces pip/pipx workflows
