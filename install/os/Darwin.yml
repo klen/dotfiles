@@ -39,8 +39,8 @@
 - name: Install editors
   homebrew:
     name:
-      - vim # Fallback editor, used when starting vi
       - neovim # Main editor
+      - vim # Fallback editor, used when starting vi
 
 - name: Install languages / packages
   homebrew:
@@ -50,5 +50,4 @@
       - nodenv # Node versions manager
       - pyenv # Python versions manager
       - rust # Rust toolchain
-      - tcl-tk # Required by pyenv
-      - uv # Python package/version manager, replaces pip/pipx workflows
+      - uv # Python package/version manager
