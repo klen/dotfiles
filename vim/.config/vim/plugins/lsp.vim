@@ -1,5 +1,6 @@
 " LSP client (yegappan/lsp)
-" The server list and options live under lsp/, the file here only pulls them in.
+" Options and servers live under lsp/ (sourced before packloadall); this file
+" pulls in the post-load part: keymaps and autocommands.
 
 scriptencoding utf-8
 

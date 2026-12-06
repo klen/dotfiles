@@ -259,8 +259,10 @@ nnoremap <silent> <leader>pu :PackUpdate<CR>
 nnoremap <silent> <leader>pi :PackInstall<CR>
 nnoremap <silent> <leader>pc :PackStatus<CR>
 
-" The lsp plugin reads g:lsp_servers on load (:h g:lsp_servers), so the specs
-" are sourced before packloadall.
+" The lsp plugin reads g:lsp_options and g:lsp_servers on load, so both are
+" sourced before packloadall. Options first: they must be in place when the
+" servers are registered (:h g:lsp_options, :h g:lsp_servers).
+execute 'source' fnameescape(s:here . '/../lsp/config.vim')
 execute 'source' fnameescape(s:here . '/../lsp/servers.vim')
 
 call s:install()
