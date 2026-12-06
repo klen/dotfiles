@@ -1,12 +1,24 @@
 ---
-- apt: update_cache=yes cache_valid_time=2678400
-- apt: name=build-essential
-- apt: name=fzf
-- apt: name=htop
-- apt: name=python3-pip
-- apt: name=screen
-- apt: name=stow
-- apt: name=tmux
-- apt: name=unzip
-- apt: name=vim-nox
+
+- name: Install packages
+  ansible.builtin.apt:
+    update_cache: yes
+    cache_valid_time: 2678400
+    name:
+      - build-essential
+      - fzf
+      - htop
+      - locales
+      - python3-pip
+      - screen
+      - stow
+      - tmux
+      - unzip
+      - vim-nox
+
+- name: Generate en_US.UTF-8 locale
+  community.general.locale_gen:
+    name: en_US.UTF-8
+    state: present
+
 # vim:sw=2

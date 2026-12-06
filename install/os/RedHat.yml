@@ -14,3 +14,9 @@
     - tmux
     - unzip
     - vim-enhanced # Debian: vim-nox
+
+- name: Generate en_US.UTF-8 locale
+  command: localedef -i en_US -f UTF-8 en_US.UTF-8
+  args:
+    creates: /usr/lib/locale/en_US.UTF-8
+
