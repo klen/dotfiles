@@ -87,9 +87,6 @@ end, { desc = "Copy location (path:line-line)" })
 -- Editing
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
--- Delete character under cursor without copying it to register.
-map("n", "x", '"_x', { desc = "Delete character under cursor without copying it" })
-
 -- Remap "p" in visual mode to delete the highlighted text without overwriting
 -- your yanked/copied text, and then paste the content from the unnamed register.
 map("v", "p", '"_dP')
