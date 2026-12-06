@@ -25,8 +25,8 @@ source $XDG_CONFIG_HOME/bash/include/colors.sh
 # Setup PS
 source $XDG_CONFIG_HOME/bash/ps.sh
 
-# Setup completions
-source /etc/bash_completion 2>/dev/null || source $XDG_CONFIG_HOME/bash/include/bash-completion
+# Setup completions (macOS: sourced by 10-homebrew.sh from the brew formula)
+source /etc/bash_completion 2>/dev/null
 
 # Setup tools (automatically load all scripts in the include directory)
 for f in "$XDG_CONFIG_HOME"/shell/[0-9][0-9]-*.sh; do

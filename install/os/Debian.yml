@@ -5,6 +5,7 @@
     update_cache: yes
     cache_valid_time: 2678400
     name:
+      - bash-completion
       - build-essential
       - fzf
       - htop
