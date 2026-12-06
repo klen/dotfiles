@@ -18,7 +18,7 @@ PLAYBOOK = base.yml
 # target: ansible - Setup the system with ansible
 ansible:
 	@command -v ansible-playbook >/dev/null 2>&1 || $(MAKE) ansible-install
-	@ansible-playbook -i inventory install/$(PLAYBOOK) -c local -K
+	@ansible-playbook -v -i inventory install/$(PLAYBOOK) -c local -K
 
 .PHONY: ansible-install
 # target: ansible-install - Install Ansible if not present
