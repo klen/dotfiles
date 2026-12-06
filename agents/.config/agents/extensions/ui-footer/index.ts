@@ -102,13 +102,15 @@ export default function (pi: ExtensionAPI) {
           const extensionStatuses = footerData.getExtensionStatuses();
           if (extensionStatuses.size > 0) {
             const sortedStatuses = Array.from(extensionStatuses.entries())
+              // Tavily usage quota is noise in the footer
+              .filter(([key]) => key !== "tavily-usage")
               .sort(([a], [b]) => a.localeCompare(b))
               .map(([, text]) => sanitizeText(text));
 
             const statusLine = buildLine(sortedStatuses, width, theme);
 
             // Truncate to terminal width with dim ellipsis for consistency with footer style
-            lines.push(statusLine);
+            if (sortedStatuses.length > 0) lines.push(statusLine);
           }
           return lines;
         },
